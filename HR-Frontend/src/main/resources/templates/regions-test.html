@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Regions | HR Management</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <script th:src="@{/js/theme.js}" defer></script>
+</head>
+
+<body>
+
+<!-- Shared Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+
+    <header class="page-header">
+        <h1 class="page-title">
+            Regions - Integration Test
+        </h1>
+
+        <p class="page-subtitle">
+            Live data retrieved from Aiven MySQL
+            through the HR Backend REST API.
+        </p>
+    </header>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+            <tr>
+                <th>Region ID</th>
+                <th>Region Name</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="region : ${regions}">
+                <td th:text="${region.regionId}">
+                    10
+                </td>
+
+                <td th:text="${region.regionName}">
+                    Europe
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(regions)}">
+                <td colspan="2">
+                    No regions found.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="form-actions">
+        <a th:href="@{/}" class="btn btn-secondary">
+            Back to Homepage
+        </a>
+    </div>
+
+</main>
+
+<!-- Shared Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
