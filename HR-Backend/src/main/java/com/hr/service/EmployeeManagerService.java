@@ -1,13 +1,11 @@
 package com.hr.service;
 
+import com.hr.dto.member3.EmployeeManagerResponse;
 import com.hr.entity.Employee;
 import com.hr.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class EmployeeManagerService {
@@ -18,8 +16,7 @@ public class EmployeeManagerService {
         this.employeeRepository = employeeRepository;
     }
 
-    @Transactional(readOnly = true)
-    public List<Map<String, Object>> getAllEmployees() {
+    public List<EmployeeManagerResponse> getAllEmployees() {
 
         return employeeRepository.findAll()
                 .stream()
@@ -27,31 +24,21 @@ public class EmployeeManagerService {
                 .toList();
     }
 
-    private Map<String, Object> convertEmployeeData(Employee employee) {
-
-        Map<String, Object> employeeData = new LinkedHashMap<>();
+    private EmployeeManagerResponse convertEmployeeData(Employee employee) {
 
         String employeeName =
                 ((employee.getFirstName() == null ? "" : employee.getFirstName())
                         + " "
                         + employee.getLastName()).trim();
 
-        employeeData.put("employeeName", employeeName);
-
-        employeeData.put(
-                "managerId",
+        return new EmployeeManagerResponse(
+                employeeName,
                 employee.getManager() == null
                         ? null
-                        : employee.getManager().getEmployeeId()
-        );
-
-        employeeData.put(
-                "department",
+                        : employee.getManager().getEmployeeId(),
                 employee.getDepartment() == null
                         ? null
                         : employee.getDepartment().getDepartmentName()
         );
-
-        return employeeData;
     }
 }
