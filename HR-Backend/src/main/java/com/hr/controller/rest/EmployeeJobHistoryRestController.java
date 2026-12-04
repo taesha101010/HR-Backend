@@ -17,7 +17,7 @@ public class EmployeeJobHistoryRestController {
     }
 
     @GetMapping
-    public PageResponse<EmployeeResponse> list(@RequestParam(defaultValue = "0") int page,
+    public PageResponse<EmployeeListResponse> list(@RequestParam(defaultValue = "0") int page,
                                                @RequestParam(defaultValue = "10") int size) {
         return service.list(page, size);
     }
