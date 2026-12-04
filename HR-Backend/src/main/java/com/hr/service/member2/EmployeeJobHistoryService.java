@@ -5,13 +5,16 @@ import com.hr.entity.*;
 import com.hr.repository.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceException;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -33,9 +36,28 @@ public class EmployeeJobHistoryService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<EmployeeResponse> list(int page, int size) {
-        return PageResponse.from(employees.findByOrderByEmployeeIdAsc(pageRequest(page, size))
-                .map(this::toResponse));
+    public PageResponse<EmployeeListResponse> list(int page, int size) {
+        PageRequest pageable = pageRequest(page, size);
+        Page<Employee> result = employees.findByOrderByEmployeeIdAsc(pageable);
+
+        List<EmployeeListResponse> records = new ArrayList<>();
+        long srNo = pageable.getOffset() + 1;
+
+        for (Employee employee : result.getContent()) {
+            records.add(toListResponse(employee, srNo++));
+        }
+
+        return new PageResponse<>(records, result.getNumber(), result.getSize(),
+                result.getTotalElements(), result.getTotalPages());
+    }
+
+    private EmployeeListResponse toListResponse(Employee employee, long srNo) {
+        EmployeeResponse e = toResponse(employee);
+        String employeeUrl = "/api/employees/" + employee.getEmployeeId().toPlainString();
+        return new EmployeeListResponse(srNo, e.firstName(), e.lastName(),
+                e.fullName(), e.email(), e.phoneNumber(), e.hireDate(), e.jobTitle(),
+                e.salary(), e.commissionPct(), e.managerName(), e.departmentName(),
+                employeeUrl, employeeUrl + "/job-history");
     }
 
     @Transactional(readOnly = true)
