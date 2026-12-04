@@ -1,8 +1,9 @@
 package com.hr.controller.rest;
 import com.hr.dto.member4.response.RegionResponse;
+import com.hr.dto.member4.response.RegionEmployeeResponse;
 
 
-import com.hr.service.RegionService;
+import com.hr.service.member4.RegionService;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -28,4 +29,14 @@ public class RegionController {
     public RegionResponse getRegionById(@PathVariable BigDecimal id) {
         return regionService.getRegionById(id);
     }
+
+    // Get all employees working in a particular region
+    @GetMapping("/{id}/employees_details")
+    public List<RegionEmployeeResponse> getEmployeesByRegion(
+            @PathVariable BigDecimal id) {
+
+        return regionService.getEmployeesByRegion(id);
+    }
+
+
 }
