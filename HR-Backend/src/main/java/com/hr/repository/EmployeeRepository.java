@@ -17,6 +17,12 @@ public interface EmployeeRepository extends JpaRepository<Employee, BigDecimal> 
     @EntityGraph(attributePaths = {"manager", "job", "department"})
     Page<Employee> findByOrderByEmployeeIdAsc(Pageable pageable);
 
+    @EntityGraph(attributePaths = {"job"})
+    Page<Employee> findByDepartment_DepartmentId(
+            BigDecimal departmentId,
+            Pageable pageable
+    );
+
     @EntityGraph(attributePaths = {"manager", "job", "department"})
     Optional<Employee> findByEmployeeId(BigDecimal employeeId);
 
