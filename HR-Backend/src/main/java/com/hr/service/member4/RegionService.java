@@ -60,9 +60,9 @@ public class RegionService {
 
     // Get all employees working in a region
     @Transactional(readOnly = true)
-    public List<RegionEmployeeResponse> getEmployeesByRegion(
-            BigDecimal regionId) {
+    public List<RegionEmployeeResponse> getEmployeesByRegion(BigDecimal regionId) {
 
+        // Check whether region exists
         if (!regionRepository.existsById(regionId)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -70,9 +70,21 @@ public class RegionService {
             );
         }
 
-        List<Employee> employees =
-                employeeRepository.findEmployeesByRegionId(regionId);
+        // Fetch employees and filter by region
+        List<Employee> employees = employeeRepository.findAll()
+                .stream()
+                .filter(employee -> employee.getDepartment() != null)
+                .filter(employee -> employee.getDepartment().getLocation() != null)
+                .filter(employee -> employee.getDepartment()
+                        .getLocation().getCountry() != null)
+                .filter(employee -> employee.getDepartment()
+                        .getLocation().getCountry().getRegion() != null)
+                .filter(employee -> employee.getDepartment()
+                        .getLocation().getCountry()
+                        .getRegion().getRegionId().compareTo(regionId) == 0)
+                .toList();
 
+        // Convert Employee entities into response DTOs
         return employees.stream()
                 .map(employee -> {
                     Department department = employee.getDepartment();
@@ -86,7 +98,8 @@ public class RegionService {
                             employee.getPhoneNumber(),
                             employee.getHireDate(),
                             employee.getSalary(),
-                            employee.getJob().getJobTitle(),
+                            employee.getJob() != null
+                                    ? employee.getJob().getJobTitle() : null,
                             department.getDepartmentId(),
                             department.getDepartmentName(),
                             location.getLocationId(),
@@ -96,8 +109,6 @@ public class RegionService {
                 })
                 .toList();
     }
-
-
 
 
 

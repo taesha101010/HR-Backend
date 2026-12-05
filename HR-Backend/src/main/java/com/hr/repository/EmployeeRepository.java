@@ -23,17 +23,5 @@ public interface EmployeeRepository extends JpaRepository<Employee, BigDecimal> 
     boolean existsByEmailIgnoreCase(String email);
     boolean existsByEmailIgnoreCaseAndEmployeeIdNot(String email, BigDecimal employeeId);
 
-    //get the employees by region id
-    @Query("""
-    SELECT e FROM Employee e
-    JOIN e.department d
-    JOIN d.location l
-    JOIN l.country c
-    WHERE c.region.regionId = :regionId
-    """)
-    List<Employee> findEmployeesByRegionId(
-            @Param("regionId") BigDecimal regionId
-    );
-
 
 }
