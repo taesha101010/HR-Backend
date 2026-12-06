@@ -5,8 +5,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.util.List;
@@ -29,5 +27,13 @@ public interface EmployeeRepository extends JpaRepository<Employee, BigDecimal> 
     boolean existsByEmailIgnoreCase(String email);
     boolean existsByEmailIgnoreCaseAndEmployeeIdNot(String email, BigDecimal employeeId);
 
-
+    @EntityGraph(attributePaths = {
+            "job",
+            "department",
+            "department.location",
+            "department.location.country"
+    })
+    List<Employee> findByDepartment_Location_Country_Region_RegionId(
+            BigDecimal regionId
+    );
 }

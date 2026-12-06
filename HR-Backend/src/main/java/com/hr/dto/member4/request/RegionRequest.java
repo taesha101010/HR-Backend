@@ -1,3 +1,4 @@
+
 package com.hr.dto.member4.request;
 
 import jakarta.validation.constraints.NotBlank;
@@ -15,5 +16,4 @@ public record RegionRequest(
         @Size(max = 25, message = "Region name cannot exceed 25 characters")
         String regionName
 
-) {
-}
+) {}
