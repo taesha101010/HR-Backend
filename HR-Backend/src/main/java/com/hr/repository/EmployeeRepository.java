@@ -30,4 +30,5 @@ public interface EmployeeRepository extends JpaRepository<Employee, BigDecimal> 
     boolean existsByEmailIgnoreCaseAndEmployeeIdNot(String email, BigDecimal employeeId);
 
 
+    List<Employee> findAllByOrderByEmployeeIdAsc();
 }
