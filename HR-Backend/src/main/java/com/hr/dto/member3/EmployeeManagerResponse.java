@@ -3,8 +3,12 @@ package com.hr.dto.member3;
 import java.math.BigDecimal;
 
 public record EmployeeManagerResponse(
+        BigDecimal employeeId,
         String employeeName,
+        String email,
         BigDecimal managerId,
-        String department
+        String managerName,
+        String department,
+        long reportCount
 ) {
 }
