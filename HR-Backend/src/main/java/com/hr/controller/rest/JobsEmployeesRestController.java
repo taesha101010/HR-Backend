@@ -1,5 +1,6 @@
 package com.hr.controller.rest;
 
+import jakarta.validation.Valid;
 import com.hr.dto.member5.AssignmentRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.server.ResponseStatusException;
@@ -51,7 +52,7 @@ public class JobsEmployeesRestController {
     // Returns HTTP 201 Created when the job is successfully created.
     @PostMapping("/jobs")
     @ResponseStatus(HttpStatus.CREATED)
-    public JobDTO createJob(@RequestBody JobDTO jobDTO) {
+    public JobDTO createJob(@Valid @RequestBody JobDTO jobDTO) {
         return jobsEmployeesService.save(null, jobDTO, true);
     }
 
@@ -59,7 +60,7 @@ public class JobsEmployeesRestController {
     @PutMapping("/jobs/{id}")
     public JobDTO updateJob(
             @PathVariable("id") String jobId,
-            @RequestBody JobDTO jobDTO) {
+            @Valid @RequestBody JobDTO jobDTO) {
         return jobsEmployeesService.save(jobId, jobDTO, false);
     }
 

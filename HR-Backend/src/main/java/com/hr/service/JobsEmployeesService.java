@@ -138,8 +138,8 @@ public class JobsEmployeesService {
 
             // Allow only uppercase letters, numbers, and underscores.
             // Job ID must contain between 1 and 10 characters.
-            if (!normalizedJobId.matches("[A-Z0-9_]{1,10}")) {
-                badRequest("Invalid job ID");
+            if (!normalizedJobId.matches("[A-Z][A-Z0-9_]{0,9}")) {
+                badRequest("Job ID must start with a letter and contain only uppercase letters, numbers and underscores.");
             }
 
             // Check whether the job ID already exists.
@@ -156,7 +156,7 @@ public class JobsEmployeesService {
                     : jobId.trim().toUpperCase(Locale.ROOT);
 
             // Validate the job ID from the URL.
-            if (!normalizedJobId.matches("[A-Z0-9_]{1,10}")) {
+            if (!normalizedJobId.matches("[A-Z][A-Z0-9_]{0,9}")) {
                 badRequest("Invalid job ID");
             }
 
@@ -175,19 +175,22 @@ public class JobsEmployeesService {
                 ? ""
                 : jobDTO.getJobTitle().trim();
 
-        // Job title must not be empty and must not exceed 35 characters.
-        if (jobTitle.isEmpty() || jobTitle.length() > 35) {
-            badRequest("Job title must be 1-35 characters");
+        // Validate job title length and allowed characters.
+        if (!jobTitle.matches("[A-Za-z][A-Za-z0-9 /-]{2,34}")) {
+            badRequest("Job title must contain 3-35 characters and start with a letter. Only letters, numbers, spaces, hyphens and slashes are allowed.");
         }
 
-        // Validate minimum and maximum salary values.
+        // Both salary fields are mandatory.
+        if (jobDTO.getMinSalary() == null || jobDTO.getMaxSalary() == null) {
+            badRequest("Minimum and maximum salaries are required");
+        }
+
+       // Validate minimum and maximum salary values.
         validateAmount(jobDTO.getMinSalary(), 0, new BigDecimal("999999"));
         validateAmount(jobDTO.getMaxSalary(), 0, new BigDecimal("999999"));
 
         // Minimum salary cannot be greater than maximum salary.
-        if (jobDTO.getMinSalary() != null
-                && jobDTO.getMaxSalary() != null
-                && jobDTO.getMinSalary().compareTo(jobDTO.getMaxSalary()) > 0) {
+        if (jobDTO.getMinSalary().compareTo(jobDTO.getMaxSalary()) > 0) {
             badRequest("Minimum salary cannot exceed maximum salary");
         }
 
