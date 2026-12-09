@@ -13,6 +13,10 @@ public record CreateDepartmentRequest(
 
         @NotBlank(message = "Department name is required")
         @Size(max = 30, message = "Department name cannot exceed 30 characters")
+        @Pattern(
+                regexp = "^[A-Za-z ]+$",
+                message = "Department name must contain only letters and spaces"
+        )
         String departmentName,
 
         @Positive(message = "Manager ID must be positive")
